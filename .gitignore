@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+venv/
+env/
+.venv/
+
+# Environment / secrets
+.env
+*.key
+config.ini
+
+# Large / raw data (keep a small sample instead if the full file is large)
+# data/hospital_readmission_dataset.csv
+
+# Model artifacts (uncomment if you don't want to version large .pkl files)
+# models/*.pkl
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Power BI temp files
+*.pbix.bak

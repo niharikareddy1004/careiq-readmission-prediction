@@ -30,7 +30,7 @@ Hospital readmissions within 30 days are a major driver of avoidable healthcare 
 | Patients with 5 prior readmissions | 100% readmission rate |
 | Seasonal peak | Winter — 80.7% |
 
-17 SQL queries covering demographic breakdowns, regional analysis, diagnosis-level risk, and time-based trends are in [`sql/healthcare_analysis.sql`](sql/healthcare_analysis.sql).
+17 SQL queries covering demographic breakdowns, regional analysis, diagnosis-level risk, and time-based trends are in [`SQL/careiq.sql`](SQL/careiq.sql).
 
 ## 🤖 Machine Learning
 
@@ -39,47 +39,51 @@ Hospital readmissions within 30 days are a major driver of avoidable healthcare 
 - **Final model:** XGBoost — 80% accuracy, **92% recall on readmitted patients**
 - **Top predictive features:** prior readmission risk score, age, admission month
 
-Full EDA and model training in [`notebooks/Healthcare.ipynb`](notebooks/Healthcare.ipynb).
+Full EDA and model training in [`Notebooks/healthcarepython.ipynb`](Notebooks/healthcarepython.ipynb).
 
 ## 📈 Power BI Dashboard
 
 2-page interactive dashboard (10 visuals) with cross-filtering across region, diagnosis, age group, and seasonal trends.
-📁 [`dashboard/Healthcare_Dashboard.pbix`](dashboard/Healthcare_Dashboard.pbix)
+📁 [`Dashboards/Healthcare_Dashboard.pbix`](Dashboards/Healthcare_Dashboard.pbix)
 
 ## 🖥️ Live Risk Scorer (Streamlit)
 
 A clinician-facing tool that takes patient details at discharge and returns a real-time readmission risk score (Low / Medium / High) with recommended next steps.
 
 ```bash
-streamlit run app/careiq_app.py
+streamlit run App/careiq_app.py
 ```
 
 **Example outputs:**
 - 75-year-old, COPD, 4 prior readmissions → **91% HIGH RISK**
 - 25-year-old, fracture, no prior readmissions → **61% MEDIUM RISK**
 
+## 🚀 API Deployment (FastAPI + Docker)
+
+The model is also served as a containerized REST API for production-style deployment, located in [`App/careiq-api/`](App/careiq-api/).
+
 ## 🛠️ Tech Stack
 
-`PostgreSQL` · `Python` (pandas, scikit-learn, XGBoost) · `Jupyter` · `Power BI` · `Streamlit`
+`PostgreSQL` · `Python` (pandas, scikit-learn, XGBoost) · `Jupyter` · `Power BI` · `Streamlit` · `FastAPI` · `Docker`
 
 ## 📁 Project Structure
 
-```
-CareIQ/
-├── data/                # Dataset
-├── notebooks/           # EDA + model training
-├── sql/                 # All 17 SQL analysis queries
-├── app/                 # Streamlit risk-scoring app
-├── models/              # Trained model + feature list
-└── dashboard/           # Power BI dashboard
-```
+careiq-readmission-prediction/
+├── Data/         # Dataset
+├── Notebooks/    # EDA + model training
+├── SQL/          # All 17 SQL analysis queries
+├── App/          # Streamlit risk-scoring app + FastAPI deployment
+├── Models/       # Trained model + feature list
+└── Dashboards/   # Power BI dashboard
 
 ## 🚀 Running the Full Project
 
-1. **Database:** Load `data/hospital_readmission_dataset.csv` into PostgreSQL using the schema in `sql/healthcare_analysis.sql`
-2. **Notebook:** `jupyter notebook notebooks/Healthcare.ipynb` → Kernel → Restart & Run All
-3. **App:** `streamlit run app/careiq_app.py` → opens at `localhost:8501`
-4. **Dashboard:** Open `dashboard/Healthcare_Dashboard.pbix` in Power BI Desktop
+1. **Database:** Load `Data/hospital_readmission_dataset.csv` into PostgreSQL using the schema in `SQL/careiq.sql`
+2. **Notebook:** `jupyter notebook Notebooks/healthcarepython.ipynb` → Kernel → Restart & Run All
+3. **App:** `streamlit run App/careiq_app.py` → opens at `localhost:8501`
+4. **Dashboard:** Open `Dashboards/Healthcare_Dashboard.pbix` in Power BI Desktop
 
 ---
 *Built by Niharika Patlolla*
+
+
